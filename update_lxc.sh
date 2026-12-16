@@ -166,7 +166,7 @@ for container in $(pct list | awk '{if(NR>1) print $1}'); do
     fi
   fi
   ## Run fstrim to shrink the container disk ##
-  TRIM=$(pct fstrim "$container")
+  TRIM=pct fstrim "$container"
   info_line "fstrim "$TRIM
   #info_line "fstrim "$name
   #pct fstrim "$container"
