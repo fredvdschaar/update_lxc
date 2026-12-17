@@ -166,11 +166,8 @@ for container in $(pct list | awk '{if(NR>1) print $1}'); do
     fi
   fi
   ## Run fstrim to shrink the container disk ##
-  info_line $(pct fstrim $container)
-  #info_line "fstrim "$name
-  #pct fstrim "$container"
-  #echo -e "${RD}==============================================================${CL}\n"
-  #echo -e "${CL}n"
+  info_line "Running fstrim on container $container"
+  pct fstrim "$container" 2>/dev/null
 done
 
 info_line "The process is complete and $num_container container(s) have been successfully updated."
