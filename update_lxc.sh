@@ -76,7 +76,7 @@ function update_container() {
     alpine) pct exec "$container" -- ash -c "apk -U upgrade" ;;
     archlinux) pct exec "$container" -- bash -c "pacman -Syyu --noconfirm" ;;
     fedora | rocky | centos | alma) pct exec "$container" -- bash -c "dnf -y update && dnf -y upgrade" ;;
-    ubuntu | debian | devuan) pct exec "$container" -- bash -c "apt-get update 2>/dev/null | grep 'packages.*upgraded'; apt list --upgradable 2>/dev/null | cat && apt-get -yq dist-upgrade 2>&1; rm -rf /usr/lib/python3.*/EXTERNALLY-MANAGED || true" ;;
+    ubuntu | debian | devuan) pct exec "$container" -- bash -c "apt-get update 2>/dev/null | grep 'packages.*upgraded'; cat && apt-get -yq dist-upgrade 2>&1; rm -rf /usr/lib/python3.*/EXTERNALLY-MANAGED || true" ;;
     opensuse) pct exec "$container" -- bash -c "zypper ref && zypper --non-interactive dup" ;;
   esac
 }
@@ -108,10 +108,10 @@ function run_lxc_clean() {
       find /var/cache -type f -delete 2>/dev/null
       #find /var/log -type f -delete 2>/dev/null
       find /tmp -mindepth 1 -delete 2>/dev/null
-      apt -y --purge autoremove
-      apt -y autoclean
+      apt-get -y purge
+      apt-get -y autoclean
       rm -rf /var/lib/apt/lists/*
-      apt update
+      apt-get update
     fi
   '
 }
