@@ -90,20 +90,20 @@ function run_lxc_clean() {
     BL="\033[36m"; GN="\033[1;92m"; CL="\033[m"
     name=$(hostname)
     if [ -e /etc/alpine-release ]; then
-      info_line "Cleaning logfiles of $name (Alpine) ${CL}"
+      info_line "Cleaning logfiles of $name (Alpine)"
       #apk cache clean
       find /var/log -type f -delete 2>/dev/null
       find /tmp -mindepth 1 -delete 2>/dev/null
       #apk update
     elif [ -e /etc/redhat-release ]; then
-      info_line "Cleaning logfiles of $name (CentOS) ${CL}"
+      info_line "Cleaning logfiles of $name (CentOS)"
       #yum clean all
       find /var/log -type f -delete 2>/dev/null
       find /tmp -mindepth 1 -delete 2>/dev/null
       #yum update
       #yum upgrade -y
     else
-      info_line "Cleaning logfiles of $name (Debian/Ubuntu) ${CL}"
+      info_line "Cleaning logfiles of $name (Debian/Ubuntu)"
       find /var/cache -type f -delete 2>/dev/null
       #find /var/log -type f -delete 2>/dev/null
       find /tmp -mindepth 1 -delete 2>/dev/null
@@ -134,19 +134,19 @@ for container in $(pct list | awk '{if(NR>1) print $1}'); do
     status=$(pct status $container)
     if [ "$SKIP_STOPPED" == "yes" ] && [ "$status" == "status: stopped" ]; then
       header_info
-      info_line "Skipping ${BL}$container${CL}${GN} (not running)${CL}"
+      info_line "Skipping ${BL}$container${CL}${GN} (not running)"
       sleep 1
       continue
     fi
     template=$(pct config $container | grep -q "template:" && echo "true" || echo "false")
     if [ "$template" == "false" ] && [ "$status" == "status: stopped" ]; then
-      info_line "Starting${BL} $container"
+      info_line "Starting $container"
       pct start $container
       #echo -e "${BL}[Info]${GN} Waiting For${BL} $container${CL}${GN} To Start ${CL} \n"
-      info_line "Waiting For${BL} $container${CL}${GN} To Start"
+      info_line "Waiting For $container To Start"
       sleep 5
       update_container $container
-      info_line "Shutting down${BL} $container "
+      info_line "Shutting down $container "
       pct shutdown $container &
     elif [ "$status" == "status: running" ]; then
       update_container $container
@@ -159,7 +159,7 @@ for container in $(pct list | awk '{if(NR>1) print $1}'); do
       fi
       # check if patchmon agent is present in container and run a report if found
       if pct exec "$container" -- [ -e "/usr/local/bin/patchmon-agent" ]; then
-        info_line "patchmon-agent found in ${BL} $container ${CL}, triggering report."
+        info_line "patchmon-agent found in $container, triggering report."
         pct exec "$container" -- "/usr/local/bin/patchmon-agent" "report"
       fi
     fi
@@ -171,7 +171,7 @@ done
 
 info_line "The process is complete and $num_container container(s) have been successfully updated."
 if [ "${#containers_needing_reboot[@]}" -gt 0 ]; then
-  echo -e "${RD}The following containers require a reboot:${CL}"
+  info_line "The following containers require a reboot:"
   for container_name in "${containers_needing_reboot[@]}"; do
     echo "$container_name"
   done
