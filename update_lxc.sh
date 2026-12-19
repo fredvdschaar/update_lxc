@@ -108,7 +108,7 @@ function run_lxc_clean() {
       #find /var/log -type f -delete 2>/dev/null
       find /tmp -mindepth 1 -delete 2>/dev/null
       #apt-get -y purge
-      apt-get -y autoclean
+      #apt-get -y autoclean
       rm -rf /var/lib/apt/lists/*
       #apt-get update
     fi
