@@ -70,13 +70,12 @@ function update_container() {
     #echo -e "${BL}[Info]${GN} Updating [${BL}$container${CL} : ${GN}$name${CL}] - ${YW}Boot Disk: ${disk_info_array[0]}% full [${disk_info_array[1]}/${disk_info_array[2]} used, ${disk_info_array[3]} free]${CL}\n"
   else
     info_line "Updating [${BL}$container${CL} : ${GN}$name${CL}] - ${YW}[No disk info for ${os}]"
-    #echo -e "${BL}[Info]${GN} Updating [${BL}$container${CL} : ${GN}$name${CL}] - ${YW}[No disk info for ${os}]${CL}\n"
   fi
   case "$os" in
     alpine) pct exec "$container" -- ash -c "apk -U upgrade" ;;
     archlinux) pct exec "$container" -- bash -c "pacman -Syyu --noconfirm" ;;
     fedora | rocky | centos | alma) pct exec "$container" -- bash -c "dnf -y update && dnf -y upgrade" ;;
-    ubuntu | debian | devuan) pct exec "$container" -- bash -c "apt-get update 2>/dev/null | grep 'packages.*upgraded'; cat && apt-get -yq dist-upgrade 2>&1; rm -rf /usr/lib/python3.*/EXTERNALLY-MANAGED || true" ;;
+    ubuntu | debian | devuan) pct exec "$container" -- bash -c "apt-get update -y 2>/dev/null | grep 'packages.*upgraded'; cat && apt-get -yq dist-upgrade 2>&1; rm -rf /usr/lib/python3.*/EXTERNALLY-MANAGED || true" ;;
     opensuse) pct exec "$container" -- bash -c "zypper ref && zypper --non-interactive dup" ;;
   esac
 }
@@ -91,27 +90,27 @@ function run_lxc_clean() {
     BL="\033[36m"; GN="\033[1;92m"; CL="\033[m"
     name=$(hostname)
     if [ -e /etc/alpine-release ]; then
-      echo -e "${BL}[Info]${GN} Cleaning logfiles of $name (Alpine) ${CL}\n"
+      info_line "Cleaning logfiles of $name (Alpine) ${CL}"
       #apk cache clean
       find /var/log -type f -delete 2>/dev/null
       find /tmp -mindepth 1 -delete 2>/dev/null
       #apk update
     elif [ -e /etc/redhat-release ]; then
-      echo -e "${BL}[Info]${GN} Cleaning logfiles of $name (CentOS) ${CL}\n"
+      info_line "Cleaning logfiles of $name (CentOS) ${CL}"
       #yum clean all
       find /var/log -type f -delete 2>/dev/null
       find /tmp -mindepth 1 -delete 2>/dev/null
       #yum update
       #yum upgrade -y
     else
-      echo -e "${BL}[Info]${GN} Cleaning logfiles of $name (Debian/Ubuntu) ${CL}\n"
+      info_line "Cleaning logfiles of $name (Debian/Ubuntu) ${CL}"
       find /var/cache -type f -delete 2>/dev/null
       #find /var/log -type f -delete 2>/dev/null
       find /tmp -mindepth 1 -delete 2>/dev/null
-      apt-get -y purge
+      #apt-get -y purge
       apt-get -y autoclean
       rm -rf /var/lib/apt/lists/*
-      apt-get update
+      #apt-get update
     fi
   '
 }
