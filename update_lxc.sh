@@ -66,7 +66,7 @@ function update_container() {
   if [[ "$os" == "ubuntu" || "$os" == "debian" || "$os" == "fedora" ]]; then
     disk_info=$(pct exec "$container" df /boot | awk 'NR==2{gsub("%","",$5); printf "%s %.1fG %.1fG %.1fG", $5, $3/1024/1024, $2/1024/1024, $4/1024/1024 }')
     read -ra disk_info_array <<<"$disk_info"
-    echo "DISKINFO"
+    #echo "DISKINFO"
     info_line "Updating [$container : $name] - Boot Disk: ${disk_info_array[0]}% full [${disk_info_array[1]}/${disk_info_array[2]} used, ${disk_info_array[3]} free]"
     #echo -e "${BL}[Info]${GN} Updating [${BL}$container${CL} : ${GN}$name${CL}] - ${YW}Boot Disk: ${disk_info_array[0]}% full [${disk_info_array[1]}/${disk_info_array[2]} used, ${disk_info_array[3]} free]${CL}\n"
   else
@@ -147,7 +147,7 @@ for container in $(pct list | awk '{if(NR>1) print $1}'); do
       info_line "Waiting For $container To Start"
       sleep 5
       update_container $container
-      info_line "Shutting down $container "
+      info_line "Shutting down $container"
       pct shutdown $container &
     elif [ "$status" == "status: running" ]; then
       update_container $container
@@ -167,7 +167,7 @@ for container in $(pct list | awk '{if(NR>1) print $1}'); do
   fi
   ## Run fstrim to shrink the container disk ##
   info_line "Running fstrim on container $container"
-  pct fstrim "$container" 2>/dev/null
+  pct fstrim "$container"
 done
 
 info_line "The process is complete and $num_container container(s) have been successfully updated."
@@ -177,7 +177,7 @@ if [ "${#containers_needing_reboot[@]}" -gt 0 ]; then
     echo "$container_name"
   done
   # wait for keypress
-  read -n 1 -s -r -p "Press any key to continue"
-  echo ""
+  #read -n 1 -s -r -p "Press any key to continue"
+  #echo ""
 fi
 echo ""
