@@ -68,7 +68,7 @@ function update_container() {
     read -ra disk_info_array <<<"$disk_info"
     echo "DISKINFO"
     info_line "Updating [$container : $name] - Boot Disk: ${disk_info_array[0]}% full [${disk_info_array[1]}/${disk_info_array[2]} used, ${disk_info_array[3]} free]"
-    echo -e "${BL}[Info]${GN} Updating [${BL}$container${CL} : ${GN}$name${CL}] - ${YW}Boot Disk: ${disk_info_array[0]}% full [${disk_info_array[1]}/${disk_info_array[2]} used, ${disk_info_array[3]} free]${CL}\n"
+    #echo -e "${BL}[Info]${GN} Updating [${BL}$container${CL} : ${GN}$name${CL}] - ${YW}Boot Disk: ${disk_info_array[0]}% full [${disk_info_array[1]}/${disk_info_array[2]} used, ${disk_info_array[3]} free]${CL}\n"
   else
     info_line "Updating [$container]: $name - [No disk info for ${os}]"
   fi
@@ -124,18 +124,18 @@ info_line "Updating $num_container LXC container(s)"
 
 for container in $(pct list | awk '{if(NR>1) print $1}'); do
   ## clean up logfiles and packages
-  run_lxc_clean "$container"
+  #run_lxc_clean "$container"
   ##
   if [[ " ${excluded_containers[@]} " =~ " $container " ]]; then
     header_info
-    info_line "Skipping ${BL}$container"
+    info_line "Skipping $container"
     #echo -e "${BL}[Info]${GN} Skipping ${BL}$container${CL}"
     sleep 1
   else
     status=$(pct status $container)
     if [ "$SKIP_STOPPED" == "yes" ] && [ "$status" == "status: stopped" ]; then
       header_info
-      info_line "Skipping ${BL}$container${CL}${GN} (not running)"
+      info_line "Skipping $container (not running)"
       sleep 1
       continue
     fi
