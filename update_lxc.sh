@@ -69,7 +69,7 @@ function update_container() {
     #info_line "Updating [${BL}$container${CL} : ${GN}$name${CL}] - ${YW}Boot Disk: ${disk_info_array[0]}% full [${disk_info_array[1]}/${disk_info_array[2]} used, ${disk_info_array[3]} free]"
     echo -e "${BL}[Info]${GN} Updating [${BL}$container${CL} : ${GN}$name${CL}] - ${YW}Boot Disk: ${disk_info_array[0]}% full [${disk_info_array[1]}/${disk_info_array[2]} used, ${disk_info_array[3]} free]${CL}\n"
   else
-    info_line "Updating [${BL}$container${CL} : ${GN}$name${CL}] - ${YW}[No disk info for ${os}]"
+    info_line "Updating [$container]: $name - [No disk info for ${os}]"
   fi
   case "$os" in
     alpine) pct exec "$container" -- ash -c "apk -U upgrade" ;;
