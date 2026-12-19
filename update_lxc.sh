@@ -43,7 +43,7 @@ EOF
 
 # show the header
 header_info
-info_line "Loading..."
+#info_line "Loading..."
 
 function needs_reboot() {
   local container=$1
